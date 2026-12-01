@@ -143,7 +143,7 @@ h3 > .chip, h2 > .chip { margin-left: var(--s-2); vertical-align: 0.2em; }
   background: var(--accent); border: 3px solid var(--paper);
 }
 .timeline > li.is-future::before { background: var(--rule); }
-.timeline__date { font-family: var(--font-sans); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--accent); }
+.timeline .timeline__date { font-family: var(--label-font); font-size: var(--label-size); font-weight: var(--label-weight); font-variant-caps: all-small-caps; font-variant-numeric: lining-nums; letter-spacing: var(--label-tracking); text-transform: none; color: var(--accent); }
 .is-future .timeline__date { color: var(--ink-muted); }
 .timeline h3 { margin-top: var(--s-1); font-size: var(--fs-h4); }
 .timeline p { margin-top: var(--s-2); font-family: var(--font-sans); font-size: var(--fs-ui); color: var(--ink-muted); line-height: 1.55; }
