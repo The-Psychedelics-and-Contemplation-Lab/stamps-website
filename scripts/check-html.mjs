@@ -20,10 +20,14 @@ for (const p of pages) {
   for (let i = 1; i < levels.length; i++) if (levels[i] > levels[i - 1] + 1) err(p, `heading jumps h${levels[i - 1]} → h${levels[i]}`);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt=/.test(m[0])) err(p, `img without alt: ${m[0].slice(0, 80)}`);
   for (const m of html.matchAll(/<th\b[^>]*>/g)) if (!/\sscope=/.test(m[0])) err(p, `th without scope`);
-  if (!/<meta name="description" content="[^"]{20,}"/.test(html)) err(p, 'missing meta description');
-  if (!/property="og:description"/.test(html)) err(p, 'missing og:description');
-  if (!/name="twitter:card" content="summary_large_image"/.test(html)) err(p, 'twitter:card is not summary_large_image');
-  if (!/application\/ld\+json/.test(html)) err(p, 'missing schema.org JSON-LD');
+  // Unlisted pages (robots noindex, e.g. a film shared by direct link) skip the search/social metadata checks
+  const unlisted = /<meta name="robots" content="[^"]*noindex/.test(html);
+  if (!unlisted) {
+    if (!/<meta name="description" content="[^"]{20,}"/.test(html)) err(p, 'missing meta description');
+    if (!/property="og:description"/.test(html)) err(p, 'missing og:description');
+    if (!/name="twitter:card" content="summary_large_image"/.test(html)) err(p, 'twitter:card is not summary_large_image');
+    if (!/application\/ld\+json/.test(html)) err(p, 'missing schema.org JSON-LD');
+  }
   for (const m of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
     const tag = m[0], href = m[1];
     if (/^https?:\/\//.test(href) && !href.startsWith(process.env.SITE_URL || '\u0000')) {
